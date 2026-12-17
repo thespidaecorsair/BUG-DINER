@@ -7,20 +7,41 @@ init python:
         if event == "show":
             renpy.show("mn talk", at_list=[half_size], layer="master")
         if event == "slow_done":
-            renpy.hide("mn2", layer="master")
+            renpy.hide("mn talk", layer="master")
+            renpy.restart_interaction()
+    
+    def roachTalking(event, **kwargs):
+        if event == "show":
+            renpy.show("rn talk", at_list=[half_size], layer="master")
+        if event == "slow_done":
+            renpy.hide("rn talk", layer="master")
             renpy.restart_interaction()
 
-
+## mantis - angelo
 define m = Character("Angelo", color="#5f929e", callback=mantisTalking)
 
 image mantis = "images/mn.png"
 
-image mantisTalk:
+image mantisTalking:
     "images/mn.png"
     0.15
-    "images.mn talk.png"
+    "images/mn talk.png"
     0.15
     repeat
+
+
+## cockroach - angie
+define r = Character("Angie", color="#72222a", callback=roachTalking)
+
+image roach = "images/rn.png"
+
+image roachTalking:
+    "images/rn.png"
+    0.15
+    "images/rn talk.png"
+    0.15
+    repeat
+
 
 
 # The game starts here.
@@ -41,12 +62,16 @@ label start:
     # directory.
 
     show mantis at half_size
+    
+
 
     # These display lines of dialogue.
 
-    m "You've created a new Ren'Py game."
+    m "Hi hello"
 
-    m "Once you add a story, pictures, and music, you can release it to the world!"
+    show roach at half_size
+
+    r "yes hello"
 
     # This ends the game.
 
